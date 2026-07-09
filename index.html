@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        .resultDisplay{
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .allButtons{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .btn{
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            margin: 3px;
+            border-radius: 7px;
+            border: none;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.427);
+            background-color: #3A506B;
+            color: white;
+        }
+
+        .btn:hover{
+            background-color: #516782;
+          
+         transform: scale(1.05);
+        }
+
+        .btn:active{
+        transform: scale(0.95);
+      }
+        .display{
+            width: 220px;
+            height: 40px;
+            font-size: 20px;
+            text-align: right;
+            padding: 5px;
+            padding-right: 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: #0a132d;
+            box-shadow: 0px 4px 6px rgba(21, 14, 45, 0.427);
+            color: white;
+        }
+
+        .display::placeholder{
+            color: white;
+        }
+
+        .calculator{
+            background-color: #1C2541;
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.427), 0px 8px 20px rgba(0, 0, 0, 0.427);
+
+        }
+        
+        body{
+            background-color: #0B132B;
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .clear{
+            background-color: #FF4C29;
+        }
+        .clear:hover{
+            background-color: #bb2b0b;
+        }
+        .operation{
+            background-color: #345079;
+        }
+        .operation:hover{
+            background-color: #4A6FA5;
+        }
+
+        @media(max-width: 400px){
+            .calculator{
+                width: 220px;
+            }
+            .btn{
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+            .display{
+                width: 180px;
+                height: 40px;
+                font-size: 18px;
+            }
+            body{
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+  <div class="calculator">
+      <div class = "resultDisplay">
+        <input class="display" readonly placeholder="0">
+       </div>
+
+    
+     <div class="allButtons">
+
+        <div class="buttons123">
+        <button class="btn" onclick="addToDisplay('1')">1</button>
+        <button class="btn" onclick="addToDisplay('2')">2</button>
+        <button class="btn" onclick="addToDisplay('3')">3</button>
+        <button class="btn operation" onclick="addToDisplay('+')">+</button>
+     </div>
+
+      <div class="buttons456">
+        <button class="btn" onclick="addToDisplay('4')">4</button>
+        <button class="btn" onclick="addToDisplay('5')">5</button>
+        <button class="btn" onclick="addToDisplay('6')">6</button>
+        <button class="btn operation" onclick="addToDisplay('-')">-</button>
+     </div>
+
+     <div class="buttons789">
+        <button class="btn" onclick="addToDisplay('7')">7</button>
+        <button class="btn" onclick="addToDisplay('8')">8</button>
+        <button class="btn" onclick="addToDisplay('9')">9</button>
+        <button class="btn operation" onclick="addToDisplay('*')">&#215;</button>
+     </div>
+
+     <div class="buttons0">
+
+        <button class="btn clear" onclick="clearDisplay()">C</button>
+
+        <button class="btn" onclick="addToDisplay('0')">0</button>
+        <button class="btn" onclick="addToDisplay('.')">.</button>
+        <button class="btn operation" onclick="calculate()">=</button>
+      </div>
+     </div>
+    </div>
+   
+   
+    
+    
+
+   
+
+    
+    
+    
+    <script> 
+      const display = document.querySelector(".display");
+        function addToDisplay(value){
+         display.value += value;
+        }
+
+        function clearDisplay(){
+            display.value = "";
+       }
+
+      
+       function calculate(){
+         display.value = eval(display.value);
+
+        }
+
+
+    </script>
+</body>
+</html>
